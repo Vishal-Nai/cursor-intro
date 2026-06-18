@@ -21,7 +21,10 @@ export function GettingStartedSection() {
         </div>
         <p className="text-muted-foreground">{gettingStartedContent.subtitle}</p>
       </div>
-      <StepTimeline />
+
+      <div className="rounded-2xl border bg-muted/20 p-4 sm:p-8">
+        <StepTimeline />
+      </div>
     </AnimatedSection>
   );
 }

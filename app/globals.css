@@ -146,7 +146,7 @@
   .cursor-ide-mockup *,
   .autonomy-spectrum *,
   .ai-layer-diagram *,
-  .step-timeline *,
+  .step-timeline-root *,
   .feature-icon-pulse {
     animation: none !important;
     transition: none !important;
@@ -167,7 +167,7 @@
     left: 100% !important;
   }
 
-  .step-timeline__item {
+  .step-timeline-root__item {
     opacity: 1 !important;
     transform: none !important;
   }
@@ -377,57 +377,91 @@
 }
 
 /* ── Step timeline ── */
-.step-timeline__line {
+.step-timeline-root__line {
   background: linear-gradient(
     90deg,
-    oklch(0.7 0.12 160 / 40%),
-    oklch(0.7 0.12 160 / 40%)
+    oklch(0.7 0.12 160 / 50%),
+    oklch(0.7 0.12 160 / 50%)
   );
   transform-origin: left;
   transform: scaleX(0);
-  animation: timeline-draw 2s ease-out forwards;
 }
 
-.step-timeline:not(.step-timeline--active) .step-timeline__line {
-  animation-play-state: paused;
+.step-timeline-root__line-v {
+  background: linear-gradient(
+    180deg,
+    oklch(0.7 0.12 160 / 50%),
+    oklch(0.7 0.12 160 / 20%)
+  );
+  transform-origin: top;
+  transform: scaleY(0);
 }
 
-.step-timeline:not(.step-timeline--active) .step-timeline__ring,
-.step-timeline:not(.step-timeline--active) .step-timeline__item {
-  animation-play-state: paused;
+.step-timeline-root--active .step-timeline-root__line {
+  animation: timeline-draw 1.8s ease-out forwards;
 }
 
-.step-timeline--active .step-timeline__item {
+.step-timeline-root--active .step-timeline-root__line-v {
+  animation: timeline-draw-v 2s ease-out forwards;
+}
+
+.step-timeline-root--active .step-timeline-root__item {
+  animation: step-item-in 0.65s ease-out both;
+}
+
+.step-timeline-root__ring {
   opacity: 0;
-  animation: step-item-in 0.6s ease-out forwards;
 }
 
-.step-timeline__ring {
-  opacity: 0;
-  animation: step-ring 9s ease-in-out infinite;
+.step-timeline-root--active .step-timeline-root__ring {
+  animation: step-ring 8s ease-in-out infinite;
 }
-.step-timeline__ring--1 { animation-delay: 0s; }
-.step-timeline__ring--2 { animation-delay: 2s; }
-.step-timeline__ring--3 { animation-delay: 4s; }
-.step-timeline__ring--4 { animation-delay: 6s; }
 
-.step-timeline:not(.step-timeline--active) .step-timeline__ring {
-  animation-play-state: paused;
+.step-timeline-root--active .step-timeline-root__ring--1 { animation-delay: 0.5s; }
+.step-timeline-root--active .step-timeline-root__ring--2 { animation-delay: 2.5s; }
+.step-timeline-root--active .step-timeline-root__ring--3 { animation-delay: 4.5s; }
+.step-timeline-root--active .step-timeline-root__ring--4 { animation-delay: 6.5s; }
+
+.step-timeline-root--active .step-timeline-root__icon {
+  animation: step-icon-pop 0.5s ease-out both;
+}
+
+.step-timeline-root--active .step-timeline-root__item:nth-child(1) .step-timeline-root__icon {
+  animation-delay: 0.2s;
+}
+.step-timeline-root--active .step-timeline-root__item:nth-child(2) .step-timeline-root__icon {
+  animation-delay: 0.35s;
+}
+.step-timeline-root--active .step-timeline-root__item:nth-child(3) .step-timeline-root__icon {
+  animation-delay: 0.5s;
+}
+.step-timeline-root--active .step-timeline-root__item:nth-child(4) .step-timeline-root__icon {
+  animation-delay: 0.65s;
 }
 
 @keyframes timeline-draw {
   to { transform: scaleX(1); }
 }
 
+@keyframes timeline-draw-v {
+  to { transform: scaleY(1); }
+}
+
 @keyframes step-item-in {
-  from { opacity: 0; transform: translateY(12px); }
+  from { opacity: 0; transform: translateY(16px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
+@keyframes step-icon-pop {
+  0% { opacity: 0; transform: scale(0.6); }
+  70% { transform: scale(1.08); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
 @keyframes step-ring {
-  0%, 8% { opacity: 0; transform: scale(1); }
-  12%, 22% { opacity: 1; transform: scale(1.15); }
-  26%, 100% { opacity: 0; transform: scale(1); }
+  0%, 10% { opacity: 0; transform: scale(1); }
+  15%, 30% { opacity: 0.85; transform: scale(1.12); }
+  35%, 100% { opacity: 0; transform: scale(1); }
 }
 
 /* ── Feature card icon pulse ── */
