@@ -699,6 +699,10 @@ For content corrections about Cursor itself, verify against [cursor.com/docs](ht
 
 This project is an **unofficial, community-built onboarding page** about Cursor. It is not affiliated with, endorsed by, or maintained by [Cursor](https://cursor.com) or Anysphere. For official documentation, visit [cursor.com/docs](https://cursor.com/docs).
 
+## Author
+
+Built and maintained by [Vishal Nai](https://github.com/Vishal-Nai).
+
 ## License
 
 MIT — feel free to use, modify, and distribute this project.
