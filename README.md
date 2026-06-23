@@ -13,14 +13,23 @@ A beginner-friendly, single-page guide to [Cursor](https://cursor.com) — the A
 - [Overview](#overview)
 - [Features](#features)
 - [Tech Stack](#tech-stack)
+- [Architecture](#architecture)
 - [Prerequisites](#prerequisites)
 - [Getting Started](#getting-started)
 - [Available Scripts](#available-scripts)
 - [Project Structure](#project-structure)
 - [Page Sections](#page-sections)
+- [Content Model](#content-model)
+- [How It Works](#how-it-works)
+- [Visual Components](#visual-components)
+- [Styling & Theming](#styling--theming)
 - [Customization](#customization)
+- [Adding New Sections](#adding-new-sections)
 - [Deployment](#deployment)
 - [Accessibility](#accessibility)
+- [Browser Support](#browser-support)
+- [Troubleshooting](#troubleshooting)
+- [Contributing](#contributing)
 - [Disclaimer](#disclaimer)
 - [License](#license)
 
@@ -30,36 +39,94 @@ A beginner-friendly, single-page guide to [Cursor](https://cursor.com) — the A
 
 All page copy lives in a single content file (`lib/content.ts`), so you can fork the project and adapt it for workshops, onboarding, or internal docs without touching layout code.
 
+### Design goals
+
+| Goal | How it's achieved |
+|------|-------------------|
+| **Content-first** | All copy, links, and narration scripts live in one typed file |
+| **Server-light** | No API routes, no database, no secrets — static rendering where possible |
+| **Accessible** | Semantic HTML, keyboard navigation, reduced-motion support |
+| **Performant** | Lazy video loading, scroll-triggered animations, no heavy client libraries |
+| **Fork-friendly** | Clear separation between content (`lib/`) and presentation (`components/`) |
+
 ## Features
 
-- **Single-page layout** with sticky header and smooth anchor navigation
+- **Single-page layout** with sticky header, backdrop blur, and smooth anchor navigation
 - **Six guided sections** — What is Cursor, Features, Getting Started, Workflow, FAQ, and footer links
-- **Scroll-triggered animations** via CSS and Intersection Observer (`useInView`)
-- **Interactive visuals** — AI layer diagram, autonomy spectrum, step timeline, and IDE mockup
-- **Click-to-load YouTube embed** for the official Cursor product video (privacy-friendly lazy loading)
-- **Voice narration** on each section using the browser Web Speech API
-- **Light / dark theme** with system preference detection (`next-themes`)
-- **Mobile-friendly** responsive layout with a slide-out navigation sheet
+- **Scroll-triggered animations** via CSS transitions and a custom Intersection Observer hook
+- **Interactive SVG visuals** — AI layer diagram, autonomy spectrum slider, step timeline, and animated IDE mockup
+- **Click-to-load YouTube embed** using `youtube-nocookie.com` (no iframe until the user clicks)
+- **Voice narration** on every section via the browser Web Speech API
+- **Light / dark theme** with system preference detection and a header toggle
+- **Mobile-friendly** responsive layout with a slide-out navigation sheet (shadcn `Sheet`)
+- **SEO-ready** Open Graph metadata derived from `siteConfig`
 - **Zero backend** — no API routes, no secrets, no database
 
 ## Tech Stack
 
-| Layer | Tools |
-|-------|-------|
-| Framework | [Next.js 16](https://nextjs.org/) (App Router) |
-| UI | [React 19](https://react.dev/), [Tailwind CSS 4](https://tailwindcss.com/) |
-| Components | [shadcn/ui](https://ui.shadcn.com/) (Base UI + Radix-style primitives) |
-| Icons | [Lucide React](https://lucide.dev/) |
-| Theming | [next-themes](https://github.com/pacocoursey/next-themes) |
-| Language | [TypeScript 5](https://www.typescriptlang.org/) |
-| Linting | ESLint + `eslint-config-next` |
+| Layer | Tools | Notes |
+|-------|-------|-------|
+| Framework | [Next.js 16](https://nextjs.org/) (App Router) | `app/` directory, React Server Components by default |
+| UI | [React 19](https://react.dev/), [Tailwind CSS 4](https://tailwindcss.com/) | CSS-first Tailwind config in `globals.css` |
+| Components | [shadcn/ui](https://ui.shadcn.com/) (`base-nova` style) | Base UI primitives, Lucide icons |
+| Icons | [Lucide React](https://lucide.dev/) | Feature cards and UI affordances |
+| Theming | [next-themes](https://github.com/pacocoursey/next-themes) | `class` strategy on `<html>` |
+| Fonts | Inter + JetBrains Mono | Loaded via `next/font/google` |
+| Language | [TypeScript 5](https://www.typescriptlang.org/) | Strict mode, `@/*` path alias |
+| Linting | ESLint 9 + `eslint-config-next` | Flat config in `eslint.config.mjs` |
+
+## Architecture
+
+The app follows a simple **content → section → page** composition pattern. Server components render static markup; client components (`"use client"`) are used only where browser APIs are required (theme, speech, scroll observers, video click-to-play).
+
+```mermaid
+flowchart TB
+  subgraph content ["Content layer"]
+    CT["lib/content.ts"]
+  end
+
+  subgraph page ["Page layer"]
+    PG["app/page.tsx"]
+    LY["app/layout.tsx"]
+  end
+
+  subgraph sections ["Section components"]
+    H["HeroSection"]
+    W["WhatIsSection"]
+    F["FeaturesSection"]
+    G["GettingStartedSection"]
+    WF["WorkflowSection"]
+    LM["LearnMoreSection"]
+  end
+
+  subgraph client ["Client-only widgets"]
+    VT["ThemeToggle"]
+    VN["VoiceNarrator"]
+    VE["VideoEmbed"]
+    AS["AnimatedSection"]
+  end
+
+  CT --> sections
+  PG --> sections
+  LY --> PG
+  sections --> client
+```
+
+### Rendering model
+
+| Component type | Examples | Why |
+|----------------|----------|-----|
+| **Server** | `WhatIsSection`, `FeaturesSection`, `SiteFooter` | Static HTML, no hydration cost for body content |
+| **Client** | `SiteHeader`, `ThemeToggle`, `VoiceNarrator`, `VideoEmbed`, `AnimatedSection` | Needs `useState`, DOM APIs, or observers |
+
+`app/layout.tsx` wraps the tree in `ThemeProvider` and sets page metadata from `siteConfig`. `app/page.tsx` is a thin composition root — it imports section components in scroll order and adds `SiteHeader` / `SiteFooter`.
 
 ## Prerequisites
 
 - **Node.js** 20.x or later (LTS recommended)
-- **npm** 10+ (or compatible package manager)
+- **npm** 10+ (or a compatible package manager: pnpm, yarn, bun)
 
-No `.env` file or API keys are required.
+No `.env` file, API keys, or external services are required.
 
 ## Getting Started
 
@@ -77,7 +144,7 @@ Start the development server:
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) in your browser.
+Open [http://localhost:3000](http://localhost:3000) in your browser. The dev script uses webpack (`next dev --webpack`) for consistent local builds.
 
 To verify a production build locally:
 
@@ -92,7 +159,7 @@ npm run start
 |---------|-------------|
 | `npm run dev` | Start the Next.js development server (webpack) |
 | `npm run build` | Create an optimized production build |
-| `npm run start` | Serve the production build |
+| `npm run start` | Serve the production build on port 3000 |
 | `npm run lint` | Run ESLint across the project |
 
 ## Project Structure
@@ -101,68 +168,283 @@ npm run start
 cursor-intro/
 ├── app/
 │   ├── favicon.ico          # Site favicon
-│   ├── global-error.tsx     # Root error boundary
-│   ├── globals.css          # Global styles and Tailwind theme tokens
-│   ├── layout.tsx           # Root layout, fonts, metadata, theme provider
-│   └── page.tsx             # Home page — composes all sections
+│   ├── global-error.tsx     # Root error boundary with retry button
+│   ├── globals.css          # Tailwind theme, animations, reduced-motion overrides
+│   ├── layout.tsx           # Root layout, fonts, metadata, ThemeProvider
+│   └── page.tsx             # Home page — composes all sections in order
 ├── components/
-│   ├── layout/              # Site header and footer
-│   ├── sections/            # Page sections (hero, features, FAQ, etc.)
-│   ├── ui/                  # shadcn/ui primitives (button, card, accordion, …)
-│   ├── visuals/             # SVG diagrams and interactive illustrations
-│   ├── animated-section.tsx # Scroll-reveal wrapper
+│   ├── layout/
+│   │   ├── site-header.tsx  # Sticky nav, theme toggle, mobile sheet menu
+│   │   └── site-footer.tsx  # Tagline, external links, disclaimer
+│   ├── sections/
+│   │   ├── hero-section.tsx
+│   │   ├── what-is-section.tsx
+│   │   ├── features-section.tsx
+│   │   ├── getting-started-section.tsx
+│   │   ├── workflow-section.tsx
+│   │   └── learn-more-section.tsx
+│   ├── ui/                  # shadcn/ui primitives
+│   │   ├── accordion.tsx    # FAQ
+│   │   ├── badge.tsx
+│   │   ├── button.tsx
+│   │   ├── card.tsx
+│   │   ├── separator.tsx
+│   │   └── sheet.tsx        # Mobile navigation drawer
+│   ├── visuals/
+│   │   ├── ai-layer-diagram.tsx      # VS Code + AI layer illustration
+│   │   ├── autonomy-spectrum.tsx     # Tab → Inline → Agent slider
+│   │   ├── cursor-ide-mockup.tsx     # Animated IDE demo (12s loop)
+│   │   └── step-timeline.tsx         # Getting-started steps
+│   ├── animated-section.tsx # Scroll-reveal wrapper (section + item)
 │   ├── theme-provider.tsx   # next-themes provider
-│   ├── theme-toggle.tsx     # Light / dark mode toggle
-│   ├── video-embed.tsx      # Lazy-loaded YouTube player
-│   └── voice-narrator.tsx   # Web Speech API narration control
+│   ├── theme-toggle.tsx     # Light / dark mode button
+│   ├── video-embed.tsx      # Lazy YouTube player + long-form link
+│   └── voice-narrator.tsx   # Web Speech API play/stop control
 ├── hooks/
-│   ├── use-client-mount.ts  # Client-only mount guard
-│   ├── use-in-view.ts       # Intersection Observer for scroll animations
-│   └── use-media-query.ts   # Responsive / prefers-reduced-motion queries
+│   ├── use-client-mount.ts  # Hydration-safe mount detection
+│   ├── use-in-view.ts       # Intersection Observer hook
+│   └── use-media-query.ts   # Responsive / prefers-reduced-motion
 ├── lib/
-│   ├── content.ts           # All page copy and site configuration
-│   └── utils.ts             # Tailwind class merge helper (`cn`)
-├── components.json          # shadcn/ui configuration
-├── next.config.ts           # Next.js config (workspace root pinning)
-├── postcss.config.mjs       # PostCSS / Tailwind setup
-├── tsconfig.json            # TypeScript paths and compiler options
+│   ├── content.ts           # ★ All page copy and site configuration
+│   └── utils.ts             # `cn()` — clsx + tailwind-merge helper
+├── components.json          # shadcn/ui configuration (base-nova style)
+├── eslint.config.mjs        # ESLint flat config
+├── next.config.ts           # Workspace root pinning for Turbopack
+├── postcss.config.mjs       # PostCSS / Tailwind v4
+├── tsconfig.json            # `@/*` path alias → project root
 └── package.json
+```
+
+### Path aliases
+
+TypeScript maps `@/*` to the project root (see `tsconfig.json`). Import examples:
+
+```ts
+import { siteConfig } from "@/lib/content";
+import { Button } from "@/components/ui/button";
+import { useInView } from "@/hooks/use-in-view";
 ```
 
 ## Page Sections
 
-| Section | ID | Description |
-|---------|----|-------------|
-| Hero | — | Headline, download CTA, intro narration, and product video |
-| What is Cursor? | `#what-is` | Overview with AI layer diagram |
-| Key Features | `#features` | Six feature cards with icons |
-| Getting Started | `#getting-started` | Four-step timeline |
-| How to Use Cursor | `#workflow` | Tab vs Inline Edit vs Agent autonomy spectrum |
-| Learn More | `#learn-more` | FAQ accordion and external resource links |
+| Order | Section | Anchor | Component | Key visuals |
+|-------|---------|--------|-----------|-------------|
+| 1 | Hero | — | `HeroSection` | Download CTA, `VideoEmbed`, intro narration |
+| 2 | What is Cursor? | `#what-is` | `WhatIsSection` | `AiLayerDiagram`, `CursorIdeMockup` |
+| 3 | Key Features | `#features` | `FeaturesSection` | 6 feature cards with Lucide icons |
+| 4 | Getting Started | `#getting-started` | `GettingStartedSection` | `StepTimeline` (4 steps) |
+| 5 | How to Use Cursor | `#workflow` | `WorkflowSection` | `AutonomySpectrum`, level cards, tips |
+| 6 | Learn More | `#learn-more` | `LearnMoreSection` | FAQ accordion, docs + YouTube links |
 
-Navigation links are defined in `lib/content.ts` under `navLinks`.
+Navigation links are defined in `lib/content.ts` under `navLinks`. Each section (except Hero) includes a `VoiceNarrator` button beside its heading.
+
+## Content Model
+
+All user-facing text is exported from [`lib/content.ts`](lib/content.ts) as `const` objects with `as const` for type safety.
+
+| Export | Purpose | Key fields |
+|--------|---------|------------|
+| `siteConfig` | Site name, page title, meta description, external URLs | `name`, `title`, `description`, `downloadUrl`, `docsUrl` |
+| `navLinks` | Header / mobile nav anchors | `href`, `label` |
+| `heroContent` | Hero headline, CTA, intro narration | `headline`, `subheadline`, `ctaLabel`, `narration` |
+| `videoContent` | YouTube embed config | `youtubeId`, `title`, `thumbnailUrl`, `longFormUrl` |
+| `whatIsContent` | Overview copy | `paragraphs[]`, `analogy`, `narration` |
+| `featuresContent` | Feature grid | `items[]` with `icon`, `title`, `description` |
+| `gettingStartedContent` | Onboarding steps | `steps[]` with `step`, `title`, `description` |
+| `workflowContent` | AI autonomy levels + tips | `levels[]`, `tips[]` |
+| `learnMoreContent` | FAQ | `faq[]` with `question`, `answer` |
+| `footerContent` | Footer tagline and links | `tagline`, `links[]` |
+
+### Feature icon mapping
+
+Feature icons are typed as `FeatureIcon` and mapped to Lucide components in `features-section.tsx`:
+
+```ts
+type FeatureIcon = "keyboard" | "bot" | "pencil" | "search" | "book-open" | "terminal";
+```
+
+To add a new icon: extend the `FeatureIcon` union in `content.ts`, add a Lucide import, and register it in the section's `iconMap`.
+
+## How It Works
+
+### Scroll animations
+
+`AnimatedSection` and `AnimatedItem` wrap content and use the `useInView` hook:
+
+1. An `IntersectionObserver` watches the element with a configurable `threshold` (default 12%).
+2. When the element enters the viewport, `isInView` becomes `true` (once by default).
+3. CSS classes toggle `opacity` and `translate-y` for a fade-up effect.
+4. `AnimatedItem` staggers children with `index * 100ms` delay.
+
+Reduced motion: `motion-reduce:` Tailwind variants and a `@media (prefers-reduced-motion: reduce)` block in `globals.css` disable transitions and force final visual states.
+
+### Video embed (privacy-friendly)
+
+`VideoEmbed` renders a clickable thumbnail first. Only after the user clicks does it load an iframe from `youtube-nocookie.com` with `autoplay=1`. This avoids:
+
+- Unnecessary third-party requests on initial page load
+- Autoplaying media without user consent
+- Layout shift from a heavy embed
+
+`VideoLink` (used in Learn More) links to the longer Cursor 101 tutorial on YouTube.
+
+### Voice narration
+
+`VoiceNarrator` uses the [Web Speech API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Speech_API):
+
+- Creates a `SpeechSynthesisUtterance` from the section's `narration` string in `content.ts`
+- Play / stop toggle with accessible `aria-label`s
+- Hidden entirely when speech is unsupported or before client hydration
+- Speech rate adjusts slightly when `prefers-reduced-motion` is enabled
+- Cleans up on unmount (`speechSynthesis.cancel()`)
+
+### Theme switching
+
+`ThemeProvider` (from `next-themes`) applies the `dark` class to `<html>`. `ThemeToggle` reads `resolvedTheme` and toggles between light and dark. The default is `system`, so first-time visitors see their OS preference.
+
+Color tokens are defined as CSS custom properties in `globals.css` using OKLCH values for both `:root` and `.dark`.
+
+### Mobile navigation
+
+On viewports below `md` (768px), the desktop nav hides and a hamburger menu opens a `Sheet` drawer from the right. Tapping a nav link closes the sheet and scrolls to the anchor.
+
+## Visual Components
+
+| Component | File | Behavior |
+|-----------|------|----------|
+| **AI Layer Diagram** | `ai-layer-diagram.tsx` | Shows VS Code base + AI layer stacking; floating/pulse CSS animations |
+| **Cursor IDE Mockup** | `cursor-ide-mockup.tsx` | 12-second loop demoing Tab, Inline Edit, and Agent chat; pauses until in-view |
+| **Autonomy Spectrum** | `autonomy-spectrum.tsx` | Animated slider from Tab → Inline Edit → Agent |
+| **Step Timeline** | `step-timeline.tsx` | Vertical/horizontal timeline with draw-in animations for 4 steps |
+
+All visual animations respect `prefers-reduced-motion`: keyframe animations are disabled and elements snap to their final state.
+
+## Styling & Theming
+
+### Tailwind v4 setup
+
+`app/globals.css` imports Tailwind, tw-animate-css, and shadcn's Tailwind preset:
+
+```css
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+```
+
+Design tokens are exposed via `@theme inline` and CSS variables (`--background`, `--primary`, etc.).
+
+### Fonts
+
+`layout.tsx` loads **Inter** (sans) and **JetBrains Mono** (mono) through `next/font/google` with `display: swap` for fast text rendering.
+
+### shadcn/ui
+
+Configured in `components.json` with style `base-nova`, neutral base color, and CSS variables. Add new primitives with:
+
+```bash
+npx shadcn@latest add <component>
+```
+
+Aliases point `@/components`, `@/lib/utils`, and `@/hooks`.
+
+### Custom animations
+
+`globals.css` defines section-specific keyframes:
+
+- `float-y`, `pulse-soft` — AI layer diagram
+- `blink`, `demo-tab-ghost`, `demo-highlight-*` — IDE mockup cycle
+- `autonomy-fill`, `autonomy-knob` — workflow spectrum
+- `timeline-draw`, `step-item-in` — getting started timeline
+- `icon-glow` — feature card icon pulse
 
 ## Customization
 
-**All text content** — headlines, feature descriptions, FAQ answers, narration scripts, and footer links — lives in [`lib/content.ts`](lib/content.ts). Edit that file to update the page without changing React components.
+### Edit copy without touching components
 
-Common edits:
+Open [`lib/content.ts`](lib/content.ts) and modify the relevant export. Example — change the hero headline:
 
 ```ts
-// Site metadata and external URLs
-export const siteConfig = { ... }
-
-// Navigation anchor links
-export const navLinks = [ ... ]
-
-// Section content (hero, features, steps, FAQ, etc.)
-export const heroContent = { ... }
-export const featuresContent = { ... }
+export const heroContent = {
+  badge: "Beginner friendly",
+  headline: "Your custom headline here",
+  subheadline: "Your custom subheadline.",
+  // ...
+} as const;
 ```
 
-To change styling, update design tokens in `app/globals.css` or Tailwind classes in the section components under `components/sections/`.
+Example — add a FAQ item:
 
-To swap the embedded video, update `videoContent.youtubeId` in `lib/content.ts`.
+```ts
+export const learnMoreContent = {
+  // ...
+  faq: [
+    // existing items...
+    {
+      question: "Can I self-host this page?",
+      answer: "Yes. Run npm run build and deploy the output to any Next.js-compatible host.",
+    },
+  ],
+} as const;
+```
+
+Example — swap the embedded video:
+
+```ts
+export const videoContent = {
+  youtubeId: "YOUR_VIDEO_ID",
+  title: "Your video title",
+  thumbnailUrl: "https://img.youtube.com/vi/YOUR_VIDEO_ID/maxresdefault.jpg",
+  // ...
+} as const;
+```
+
+### Change site metadata
+
+Update `siteConfig` — `layout.tsx` reads `title` and `description` for both the document `<title>` and Open Graph tags:
+
+```ts
+export const siteConfig = {
+  name: "Cursor Intro",
+  title: "Learn Cursor in 5 Minutes",
+  description: "A beginner-friendly guide to Cursor…",
+  // ...
+} as const;
+```
+
+### Rebrand colors
+
+Edit CSS variables in `app/globals.css` under `:root` and `.dark`. The emerald accent used in hero gradients and feature icons is applied via Tailwind utility classes (`emerald-500/10`, etc.) in section components.
+
+### Change navigation
+
+Add or reorder entries in `navLinks`. Each `href` must match a section `id` in `content.ts` (e.g. `"#features"` → `featuresContent.id`).
+
+## Adding New Sections
+
+1. **Add content** — create a new export in `lib/content.ts` with `id`, `title`, `narration`, and body fields.
+2. **Create a section component** — add `components/sections/your-section.tsx`, wrap in `AnimatedSection`, pass `id={yourContent.id}`.
+3. **Register navigation** — add `{ href: "#your-id", label: "Your Label" }` to `navLinks`.
+4. **Compose the page** — import and render your section in `app/page.tsx` at the desired scroll position.
+
+Minimal section template:
+
+```tsx
+import { AnimatedSection } from "@/components/animated-section";
+import { VoiceNarrator } from "@/components/voice-narrator";
+import { yourContent } from "@/lib/content";
+
+export function YourSection() {
+  return (
+    <AnimatedSection id={yourContent.id} className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+      <div className="flex items-center justify-center gap-2">
+        <h2 className="text-3xl font-bold">{yourContent.title}</h2>
+        <VoiceNarrator text={yourContent.narration} label="your section" />
+      </div>
+      {/* section body */}
+    </AnimatedSection>
+  );
+}
+```
 
 ## Deployment
 
@@ -175,17 +457,97 @@ To swap the embedded video, update `videoContent.youtubeId` in `lib/content.ts`.
 
 [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/Vishal-Nai/cursor-intro)
 
+**Build settings (auto-detected):**
+
+| Setting | Value |
+|---------|-------|
+| Framework | Next.js |
+| Build command | `npm run build` |
+| Output directory | `.next` (default) |
+| Install command | `npm install` |
+| Environment variables | None required |
+
 ### Other platforms
 
-Because the app has no server-side data fetching or secrets, it can also be deployed to Netlify, Cloudflare Pages, or any host that supports Next.js `output: standalone` / Node builds. Run `npm run build` and follow your platform's Next.js deployment guide.
+The app has no server-side data fetching or secrets. It can be deployed to Netlify, Cloudflare Pages, Railway, or any host that supports Next.js Node builds:
+
+```bash
+npm run build
+npm run start   # or use the platform's Next.js adapter
+```
+
+For static export, you would need to add `output: "export"` to `next.config.ts` — not configured by default because some client components rely on standard Next.js hydration.
 
 ## Accessibility
 
-- Semantic HTML landmarks (`header`, `main`, `footer`, section headings)
-- Keyboard-navigable UI components from shadcn/ui
-- Voice narration respects `prefers-reduced-motion` (hidden when reduced motion is enabled)
-- Screen-reader labels on interactive controls (theme toggle, narration buttons)
-- Lazy-loaded video with a clickable thumbnail (avoids autoplaying media)
+| Area | Implementation |
+|------|----------------|
+| **Landmarks** | `<header>`, `<main>`, `<footer>`, `<section>` with heading hierarchy |
+| **Navigation** | `aria-label` on desktop and mobile nav; sheet trigger labeled "Open menu" |
+| **Theme toggle** | Dynamic `aria-label`: "Switch to light/dark mode" |
+| **Video** | Click-to-play button with `aria-label`; decorative thumbnail `alt=""` |
+| **Narration** | "Listen to {section}" / "Stop narration" labels; hidden when unsupported |
+| **Motion** | `prefers-reduced-motion` disables scroll smoothness, CSS animations, and visual demo loops |
+| **Focus** | Visible focus rings on interactive elements (`focus-visible:ring-*`) |
+| **Color** | Sufficient contrast via shadcn neutral palette in both light and dark modes |
+
+## Browser Support
+
+| Feature | Chrome | Firefox | Safari | Edge |
+|---------|--------|---------|--------|------|
+| Core page | ✅ | ✅ | ✅ | ✅ |
+| Dark mode toggle | ✅ | ✅ | ✅ | ✅ |
+| Scroll animations | ✅ | ✅ | ✅ | ✅ |
+| Voice narration | ✅ | ✅ | ✅ (iOS 7+) | ✅ |
+| YouTube embed | ✅ | ✅ | ✅ | ✅ |
+
+Voice narration requires `speechSynthesis` support. Unsupported browsers simply hide the speaker button.
+
+## Troubleshooting
+
+### Dev server shows a stale or broken page
+
+Clear the Next.js cache and restart:
+
+```bash
+rm -rf .next
+npm run dev
+```
+
+### `npm run build` fails with module resolution errors
+
+Ensure you are in the project root (where `package.json` lives) and dependencies are installed:
+
+```bash
+npm install
+npm run build
+```
+
+`next.config.ts` pins the workspace root to prevent Turbopack from picking up parent-directory lockfiles when the repo lives inside a monorepo folder.
+
+### Voice narration does nothing
+
+- Confirm your browser supports the Web Speech API
+- Check that system volume is up and no other tab is using speech synthesis
+- On macOS, ensure accessibility permissions allow the browser to speak
+
+### Theme flash on first load
+
+A brief flash can occur before hydration. `suppressHydrationWarning` is set on `<html>` in `layout.tsx` to accommodate `next-themes`. This is expected behavior for class-based theme switching.
+
+### Animations not playing
+
+If `prefers-reduced-motion: reduce` is enabled in your OS settings, all decorative animations are intentionally disabled. Disable reduced motion in system accessibility settings to see the full experience.
+
+## Contributing
+
+1. Fork the repository
+2. Create a branch: `git checkout -b cursor/your-feature-1522`
+3. Make your changes (prefer editing `lib/content.ts` for copy-only updates)
+4. Run `npm run lint` and `npm run build` to verify
+5. Open a pull request against `main`
+
+For content corrections about Cursor itself, verify against [cursor.com/docs](https://cursor.com/docs) before submitting.
 
 ## Disclaimer
 
