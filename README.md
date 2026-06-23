@@ -118,16 +118,108 @@ All page copy lives in a single content file (`lib/content.ts`), so you can fork
 
 ## Tech Stack
 
-| Layer | Tools | Notes |
-|-------|-------|-------|
-| Framework | [Next.js 16](https://nextjs.org/) (App Router) | `app/` directory, React Server Components by default |
-| UI | [React 19](https://react.dev/), [Tailwind CSS 4](https://tailwindcss.com/) | CSS-first Tailwind config in `globals.css` |
-| Components | [shadcn/ui](https://ui.shadcn.com/) (`base-nova` style) | Base UI primitives, Lucide icons |
-| Icons | [Lucide React](https://lucide.dev/) | Feature cards and UI affordances |
-| Theming | [next-themes](https://github.com/pacocoursey/next-themes) | `class` strategy on `<html>` |
-| Fonts | Inter + JetBrains Mono | Loaded via `next/font/google` |
-| Language | [TypeScript 5](https://www.typescriptlang.org/) | Strict mode, `@/*` path alias |
-| Linting | ESLint 9 + `eslint-config-next` | Flat config in `eslint.config.mjs` |
+Everything below is pulled from `package.json` and actual imports across the codebase — no database, CMS, auth, or state-management library is used.
+
+### Core framework
+
+| Technology | Version | Role in this app |
+|------------|---------|------------------|
+| [Next.js](https://nextjs.org/) | 16.2.9 | App Router, file-based routing, production builds, `next/font`, metadata API |
+| [React](https://react.dev/) | 19.2.4 | UI components, Server Components + selective Client Components |
+| [React DOM](https://react.dev/) | 19.2.4 | Client hydration for interactive widgets |
+| [TypeScript](https://www.typescriptlang.org/) | 5.x | Strict typing, `as const` content model, `@/*` path aliases |
+
+### UI & styling
+
+| Technology | Version | Role in this app |
+|------------|---------|------------------|
+| [Tailwind CSS](https://tailwindcss.com/) | 4.x | Utility-first styling, responsive layout, `dark:` variants |
+| [@tailwindcss/postcss](https://tailwindcss.com/) | 4.x | PostCSS plugin — processes Tailwind in `postcss.config.mjs` |
+| [tw-animate-css](https://github.com/Wombosvideo/tw-animate-css) | 1.4.0 | Pre-built animation utilities imported in `globals.css` |
+| [shadcn/ui](https://ui.shadcn.com/) | 4.11.0 | Component generator; `base-nova` style, neutral palette, CSS variables |
+| [@base-ui/react](https://base-ui.com/) | 1.5.0 | Headless primitives under shadcn/ui (`Dialog`, `Separator`, `Accordion`, etc.) |
+| [class-variance-authority](https://cva.style/) | 0.7.1 | Variant-based component APIs (`buttonVariants`, `badgeVariants`) |
+| [clsx](https://github.com/lukeed/clsx) | 2.1.1 | Conditional class names in `cn()` helper |
+| [tailwind-merge](https://github.com/dcastil/tailwind-merge) | 3.6.0 | Deduplicates conflicting Tailwind classes in `cn()` |
+| [Lucide React](https://lucide.dev/) | 1.21.0 | Icons — features, nav, theme toggle, video play, narration controls |
+| [next-themes](https://github.com/pacocoursey/next-themes) | 0.4.6 | Light / dark / system theme via `class` on `<html>` |
+
+### shadcn/ui components used
+
+Installed under `components/ui/` and composed throughout the app:
+
+| Component | Used in |
+|-----------|---------|
+| `Button` | Header, hero CTA, theme toggle, voice narrator, video link |
+| `Card` | Feature grid, workflow autonomy cards |
+| `Badge` | Hero badge, workflow level labels |
+| `Accordion` | Learn More FAQ |
+| `Sheet` | Mobile navigation drawer |
+| `Separator` | Footer divider |
+
+### Fonts (via `next/font/google`)
+
+| Font | CSS variable | Usage |
+|------|--------------|-------|
+| **Inter** | `--font-inter` | Body text, headings (`font-sans`) |
+| **JetBrains Mono** | `--font-jetbrains-mono` | Keyboard shortcuts, mono labels (`font-mono`) |
+
+### Browser APIs (no npm package)
+
+| API | Where used |
+|-----|------------|
+| **Intersection Observer** | `hooks/use-in-view.ts` — scroll-triggered fade-in animations |
+| **Web Speech API** (`speechSynthesis`) | `components/voice-narrator.tsx` — section narration |
+| **`matchMedia`** | `hooks/use-media-query.ts` — `prefers-reduced-motion` detection |
+| **`useSyncExternalStore`** | `hooks/use-client-mount.ts`, `use-media-query.ts` — hydration-safe client checks |
+
+### External services
+
+| Service | Usage |
+|---------|-------|
+| **YouTube** (`youtube-nocookie.com`) | Lazy-loaded product video embed in hero |
+| **Google Fonts** | Inter and JetBrains Mono served via Next.js font optimization |
+| **cursor.com** | Download, docs, and footer links (external anchors only) |
+
+### Dev tooling
+
+| Technology | Version | Role in this app |
+|------------|---------|------------------|
+| [ESLint](https://eslint.org/) | 9.x | Linting — flat config in `eslint.config.mjs` |
+| [eslint-config-next](https://nextjs.org/docs/app/api-reference/config/eslint) | 16.2.9 | Next.js core-web-vitals + TypeScript rules |
+| [@types/node](https://www.npmjs.com/package/@types/node) | 20.x | Node.js type definitions |
+| [@types/react](https://www.npmjs.com/package/@types/react) | 19.x | React type definitions |
+| [@types/react-dom](https://www.npmjs.com/package/@types/react-dom) | 19.x | React DOM type definitions |
+
+### What we intentionally did **not** use
+
+| Category | Notes |
+|----------|-------|
+| Database | No Prisma, Supabase, MongoDB, etc. |
+| Auth | No NextAuth, Clerk, or session handling |
+| State management | No Redux, Zustand, or React Context beyond theme |
+| Data fetching | No SWR, React Query, or `fetch` to APIs |
+| CMS | All copy is hardcoded in `lib/content.ts` |
+| Animation libraries | No Framer Motion — CSS keyframes + Intersection Observer only |
+| Testing framework | No Jest / Vitest / Playwright (not configured) |
+
+### Stack diagram
+
+```
+┌─────────────────────────────────────────────────────────┐
+│  Next.js 16 (App Router) + React 19 + TypeScript 5      │
+├─────────────────────────────────────────────────────────┤
+│  Tailwind CSS 4  │  shadcn/ui (base-nova)  │  Lucide    │
+│  tw-animate-css  │  @base-ui/react        │  CVA       │
+├─────────────────────────────────────────────────────────┤
+│  next-themes  │  next/font (Inter, JetBrains Mono)      │
+├─────────────────────────────────────────────────────────┤
+│  Browser APIs: Intersection Observer, Web Speech,       │
+│  matchMedia, useSyncExternalStore                       │
+├─────────────────────────────────────────────────────────┤
+│  External: YouTube embed, cursor.com links              │
+└─────────────────────────────────────────────────────────┘
+```
 
 ## Architecture
 
