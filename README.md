@@ -1,6 +1,8 @@
 # Cursor Intro
 
-A beginner-friendly, single-page guide to [Cursor](https://cursor.com) — the AI-powered code editor. Built with Next.js, TypeScript, Tailwind CSS, and shadcn/ui.
+A beginner-friendly, single-page onboarding site for [Cursor](https://cursor.com) — the AI-powered code editor forked from VS Code. Walks newcomers through what Cursor is, its six core AI features, a four-step getting-started path, and when to use Tab vs Inline Edit vs the Agent.
+
+Built as a deploy-ready [Next.js](https://nextjs.org/) 16 app with [TypeScript](https://www.typescriptlang.org/), [Tailwind CSS](https://tailwindcss.com/) 4, and [shadcn/ui](https://ui.shadcn.com/). No backend, database, or API keys — fork it, edit one content file, and ship.
 
 [![Next.js](https://img.shields.io/badge/Next.js-16-black?logo=next.js)](https://nextjs.org/)
 [![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=white)](https://react.dev/)
@@ -35,7 +37,59 @@ A beginner-friendly, single-page guide to [Cursor](https://cursor.com) — the A
 
 ## Overview
 
-**Cursor Intro** helps newcomers understand what Cursor is, how its AI features work, and how to get started in a few minutes. The site is a static, client-side Next.js app with no backend, database, or environment variables — deploy it anywhere static sites are supported.
+**Cursor Intro** is an unofficial, community-built landing page that teaches developers and non-developers alike how to get value from Cursor in about five minutes. It is not a product demo from Anysphere — it is a self-contained educational site you can host, customize, and share.
+
+The page answers the questions most beginners have when they first hear about Cursor:
+
+- **What is it?** A VS Code–based editor with AI built in — not a separate chat window you paste code into.
+- **What can it do?** Tab autocomplete, Agent chat, inline edits, codebase indexing, project rules, and MCP tool connections.
+- **How do I start?** Download, open a folder, sign in, then try Tab followed by a small Agent task.
+- **Which tool when?** A clear autonomy spectrum — Tab for everyday typing, Ctrl+K for focused edits, Agent for multi-file work.
+- **Where do I learn more?** FAQ, official docs link, and embedded official Cursor videos.
+
+### At a glance
+
+| | |
+|---|---|
+| **Type** | Static single-page site (SPA-style anchor navigation) |
+| **Audience** | Developers new to Cursor, workshop attendees, team onboarding |
+| **Runtime** | Client-side Next.js — no server, no database, no `.env` |
+| **Content** | 100% driven by [`lib/content.ts`](lib/content.ts) — one file to edit all copy |
+| **Deploy target** | [Vercel](https://vercel.com) (one-click), or any Next.js-compatible host |
+| **Bundle focus** | Lightweight — CSS animations, native Web Speech API, lazy YouTube embed |
+
+### What visitors experience
+
+Scrolling through the page takes users on a structured learning path:
+
+1. **Hero** — headline, download button, click-to-play product video, and optional voice narration
+2. **What is Cursor?** — plain-language explanation, AI layer diagram, and an animated IDE mockup
+3. **Key Features** — six cards covering Tab, Agent, Inline Edit, codebase search, Rules, and MCP
+4. **Getting Started** — four-step animated timeline from download to first Agent task
+5. **How to Use Cursor** — autonomy spectrum visual plus Tab / Inline Edit / Agent comparison cards
+6. **Learn More** — five-question FAQ accordion, link to official docs, and long-form YouTube tutorial
+
+Every section includes a speaker button that reads the narration script aloud via the browser — useful for accessibility and live presentations.
+
+### Who this repo is for
+
+| Use case | Why this project fits |
+|----------|----------------------|
+| **Personal learning** | Read the hosted page or run it locally while trying Cursor for the first time |
+| **Team onboarding** | Fork, tweak `lib/content.ts` with your team's conventions, deploy an internal guide |
+| **Workshops & meetups** | Voice narration and visuals make it presenter-friendly on a projector |
+| **Template / starter** | Clean Next.js 16 + shadcn/ui structure to build other single-page guides |
+| **Open-source contribution** | Content corrections and new sections welcome via pull request |
+
+### Technical summary
+
+The codebase is intentionally small and readable:
+
+- **~25 React components** organized into layout, sections, visuals, and UI primitives
+- **Server components by default** — client JavaScript only where needed (theme, speech, scroll observers, video)
+- **Typed content layer** — `as const` exports in `lib/content.ts` give autocomplete and prevent typos
+- **CSS-driven animations** — Intersection Observer triggers fade-in; keyframe demos live in `globals.css`
+- **Accessible by design** — semantic landmarks, keyboard nav, `prefers-reduced-motion` overrides throughout
 
 All page copy lives in a single content file (`lib/content.ts`), so you can fork the project and adapt it for workshops, onboarding, or internal docs without touching layout code.
 
