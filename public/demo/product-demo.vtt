@@ -1,61 +1,61 @@
 WEBVTT
 
 1
-00:00:00.000 --> 00:00:01.770
+00:00:00.000 --> 00:00:01.858
 Hi — this is Cursor Intro.
 
 2
-00:00:01.770 --> 00:00:09.120
-I will walk you through this page, from the headline to the FAQ, so you can see how the guide fits together.
+00:00:01.858 --> 00:00:06.216
+I'll walk you through the page, from the headline to the FAQ.
 
 3
-00:00:09.120 --> 00:00:10.497
+00:00:06.216 --> 00:00:07.593
 We start at the top.
 
 4
-00:00:10.497 --> 00:00:17.448
+00:00:07.593 --> 00:00:14.544
 The headline says Learn Cursor in 5 minutes — a beginner-friendly tour of the AI-powered code editor.
 
 5
-00:00:17.448 --> 00:00:24.240
-This Download Cursor button is the main next step, and the speaker icon beside it reads the page aloud.
+00:00:14.544 --> 00:00:19.800
+This Download Cursor button is the main next step if you want to try the editor yourself.
 
 6
-00:00:24.240 --> 00:00:26.659
-Now follow What is Cursor in the nav.
+00:00:19.800 --> 00:00:21.231
+Click What is Cursor.
 
 7
-00:00:26.659 --> 00:00:33.264
-Cursor is VS Code with AI built in, so you stay in the editor instead of pasting code into a chatbot.
+00:00:21.231 --> 00:00:27.840
+It is VS Code with AI built in, so you stay in the editor instead of pasting code into a chatbot.
 
 8
-00:00:33.264 --> 00:00:34.815
-Next, Key Features.
+00:00:27.840 --> 00:00:29.528
+Key Features is next.
 
 9
-00:00:34.815 --> 00:00:45.264
+00:00:29.528 --> 00:00:39.816
 Tab completes as you type, Agent handles bigger tasks, Inline Edit changes selected code, and Rules plus MCP connect your tools.
 
 10
-00:00:45.264 --> 00:00:55.344
-Getting Started is four steps you can follow in order: download the app, open a folder, sign in, then try Tab and a small Agent task.
+00:00:39.816 --> 00:00:48.576
+Getting Started is four steps: download the app, open a folder, sign in, then try Tab and a small Agent task.
 
 11
-00:00:55.344 --> 00:01:06.072
-How to Use Cursor maps the same idea as a spectrum: Tab for everyday typing, Ctrl K for a focused edit, and Agent when the work spans files.
+00:00:48.576 --> 00:00:58.008
+How to Use Cursor maps three levels: Tab for everyday typing, Ctrl K for a focused edit, and Agent when the work spans files.
 
 12
-00:01:06.072 --> 00:01:13.896
-Learn More holds the FAQ, plus buttons for official docs and the Cursor 101 tutorial if you want to go deeper.
+00:00:58.008 --> 00:01:04.728
+Learn More holds the FAQ, plus buttons for official docs and the Cursor 101 tutorial.
 
 13
-00:01:13.896 --> 00:01:15.738
+00:01:04.728 --> 00:01:06.682
 Open the first question.
 
 14
-00:01:15.738 --> 00:01:20.114
+00:01:06.682 --> 00:01:11.322
 Cursor has a free tier, and paid plans add more AI usage.
 
 15
-00:01:20.114 --> 00:01:23.568
-That is the full connected tour of this page.
+00:01:11.322 --> 00:01:13.032
+That's the full tour.

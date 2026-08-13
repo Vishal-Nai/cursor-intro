@@ -8,42 +8,42 @@
     {
       "id": "hero",
       "label": "Hero",
-      "startSec": 9.12
+      "startSec": 6.216
     },
     {
       "id": "hero-cta",
       "label": "Hero Cta",
-      "startSec": 17.448
+      "startSec": 14.544
     },
     {
       "id": "what-is",
       "label": "What Is",
-      "startSec": 24.240000000000002
+      "startSec": 19.8
     },
     {
       "id": "features",
       "label": "Features",
-      "startSec": 33.264
+      "startSec": 27.84
     },
     {
       "id": "getting-started",
       "label": "Getting Started",
-      "startSec": 45.264
+      "startSec": 39.816
     },
     {
       "id": "workflow",
       "label": "Workflow",
-      "startSec": 55.344
+      "startSec": 48.576
     },
     {
       "id": "learn-more",
       "label": "Learn More",
-      "startSec": 66.072
+      "startSec": 58.008
     },
     {
       "id": "faq",
       "label": "Faq",
-      "startSec": 73.896
+      "startSec": 64.72800000000001
     }
   ]
 }
