@@ -1,37 +1,61 @@
 WEBVTT
 
 1
-00:00:00.000 --> 00:00:05.400
-Welcome to Cursor Intro — a beginner-friendly walkthrough of the AI-powered code editor.
+00:00:00.000 --> 00:00:01.770
+Hi — this is Cursor Intro.
 
 2
-00:00:05.400 --> 00:00:13.752
-Cursor Intro is a single-page guide that teaches newcomers what Cursor is and how to start coding with AI in about five minutes.
+00:00:01.770 --> 00:00:09.120
+I will walk you through this page, from the headline to the FAQ, so you can see how the guide fits together.
 
 3
-00:00:13.752 --> 00:00:19.992
-From the hero, visitors can download Cursor or listen to a short voice overview of the page.
+00:00:09.120 --> 00:00:10.497
+We start at the top.
 
 4
-00:00:19.992 --> 00:00:28.848
-What is Cursor explains that it is a VS Code based editor with AI built in, so you stay in the IDE instead of pasting code into a separate chatbot.
+00:00:10.497 --> 00:00:17.448
+The headline says Learn Cursor in 5 minutes — a beginner-friendly tour of the AI-powered code editor.
 
 5
-00:00:28.848 --> 00:00:38.568
-Key Features covers Tab autocomplete, the Agent, Inline Edit, codebase understanding, Rules and Skills, and MCP connections.
+00:00:17.448 --> 00:00:24.240
+This Download Cursor button is the main next step, and the speaker icon beside it reads the page aloud.
 
 6
-00:00:38.568 --> 00:00:47.568
-Getting Started walks through four steps: download Cursor, open a project folder, sign in, then try Tab followed by a small Agent task.
+00:00:24.240 --> 00:00:26.659
+Now follow What is Cursor in the nav.
 
 7
-00:00:47.568 --> 00:00:57.072
-How to Use Cursor shows three autonomy levels: Tab for everyday typing, Inline Edit for focused changes, and the Agent for multi-file work.
+00:00:26.659 --> 00:00:33.264
+Cursor is VS Code with AI built in, so you stay in the editor instead of pasting code into a chatbot.
 
 8
-00:00:57.072 --> 00:01:02.952
-Learn More answers common questions and points to official docs and the Cursor 101 tutorial.
+00:00:33.264 --> 00:00:34.815
+Next, Key Features.
 
 9
-00:01:02.952 --> 00:01:09.408
-Open a FAQ item, such as whether Cursor is free, then continue to the docs and YouTube links.
+00:00:34.815 --> 00:00:45.264
+Tab completes as you type, Agent handles bigger tasks, Inline Edit changes selected code, and Rules plus MCP connect your tools.
+
+10
+00:00:45.264 --> 00:00:55.344
+Getting Started is four steps you can follow in order: download the app, open a folder, sign in, then try Tab and a small Agent task.
+
+11
+00:00:55.344 --> 00:01:06.072
+How to Use Cursor maps the same idea as a spectrum: Tab for everyday typing, Ctrl K for a focused edit, and Agent when the work spans files.
+
+12
+00:01:06.072 --> 00:01:13.896
+Learn More holds the FAQ, plus buttons for official docs and the Cursor 101 tutorial if you want to go deeper.
+
+13
+00:01:13.896 --> 00:01:15.738
+Open the first question.
+
+14
+00:01:15.738 --> 00:01:20.114
+Cursor has a free tier, and paid plans add more AI usage.
+
+15
+00:01:20.114 --> 00:01:23.568
+That is the full connected tour of this page.
