@@ -1,0 +1,130 @@
+{
+  "baseUrl": "http://localhost:3000",
+  "output": {
+    "video": "public/demo/product-demo.mp4",
+    "captions": "public/demo/product-demo.vtt",
+    "chapters": "public/demo/product-demo.chapters.json",
+    "draftDir": "public/demo/draft"
+  },
+  "video": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "fit": "pad",
+    "background": "#0F172A"
+  },
+  "branding": {
+    "title": "Cursor Intro",
+    "subtitle": "Learn Cursor in 5 minutes"
+  },
+  "tts": {
+    "provider": "edge-tts",
+    "voice": "en-US-AvaNeural",
+    "rate": "-8%"
+  },
+  "sections": [
+    {
+      "id": "welcome",
+      "kind": "title",
+      "text": "Hi — this is Cursor Intro. I'll walk you through the page, from the headline to the FAQ."
+    },
+    {
+      "id": "hero",
+      "route": "/",
+      "waitForText": ["Learn Cursor in 5 minutes"],
+      "waitForSelector": ["main h1"],
+      "settleMs": 800,
+      "capture": "video",
+      "text": "We start at the top. The headline says Learn Cursor in 5 minutes — a beginner-friendly tour of the AI-powered code editor."
+    },
+    {
+      "id": "hero-cta",
+      "route": "/",
+      "waitForText": ["Download Cursor"],
+      "waitForSelector": ["main a[href='https://cursor.com/download']"],
+      "settleMs": 600,
+      "focus": { "selector": "main a[href='https://cursor.com/download']", "padding": 10 },
+      "capture": "video",
+      "text": "This Download Cursor button is the main next step if you want to try the editor yourself."
+    },
+    {
+      "id": "what-is",
+      "route": "/",
+      "waitForText": ["What is Cursor"],
+      "waitForSelector": ["nav[aria-label='Main'] a[href='#what-is']", "#what-is h2"],
+      "settleMs": 500,
+      "interaction": {
+        "type": "click",
+        "selector": "nav[aria-label='Main'] a[href='#what-is']"
+      },
+      "capture": "video",
+      "text": "Click What is Cursor. It is VS Code with AI built in, so you stay in the editor instead of pasting code into a chatbot."
+    },
+    {
+      "id": "features",
+      "route": "/",
+      "waitForText": ["Features"],
+      "waitForSelector": ["nav[aria-label='Main'] a[href='#features']", "#features [data-slot='card']"],
+      "settleMs": 500,
+      "interaction": {
+        "type": "click",
+        "selector": "nav[aria-label='Main'] a[href='#features']"
+      },
+      "capture": "video",
+      "text": "Key Features is next. Tab completes as you type, Agent handles bigger tasks, Inline Edit changes selected code, and Rules plus MCP connect your tools."
+    },
+    {
+      "id": "getting-started",
+      "route": "/",
+      "waitForText": ["Get Started"],
+      "waitForSelector": ["nav[aria-label='Main'] a[href='#getting-started']", "#getting-started .step-timeline-root"],
+      "settleMs": 500,
+      "interaction": {
+        "type": "click",
+        "selector": "nav[aria-label='Main'] a[href='#getting-started']"
+      },
+      "capture": "video",
+      "text": "Getting Started is four steps: download the app, open a folder, sign in, then try Tab and a small Agent task."
+    },
+    {
+      "id": "workflow",
+      "route": "/",
+      "waitForText": ["How to Use"],
+      "waitForSelector": ["nav[aria-label='Main'] a[href='#workflow']", "#workflow [data-slot='card']"],
+      "settleMs": 500,
+      "interaction": {
+        "type": "click",
+        "selector": "nav[aria-label='Main'] a[href='#workflow']"
+      },
+      "capture": "video",
+      "text": "How to Use Cursor maps three levels: Tab for everyday typing, Ctrl K for a focused edit, and Agent when the work spans files."
+    },
+    {
+      "id": "learn-more",
+      "route": "/",
+      "waitForText": ["Learn More"],
+      "waitForSelector": ["nav[aria-label='Main'] a[href='#learn-more']", "#learn-more [data-slot='accordion']"],
+      "settleMs": 500,
+      "interaction": {
+        "type": "click",
+        "selector": "nav[aria-label='Main'] a[href='#learn-more']"
+      },
+      "capture": "video",
+      "text": "Learn More holds the FAQ, plus buttons for official docs and the Cursor 101 tutorial."
+    },
+    {
+      "id": "faq",
+      "route": "/#learn-more",
+      "waitForText": ["Is Cursor free?"],
+      "waitForSelector": ["#learn-more [data-slot='accordion-trigger']"],
+      "settleMs": 600,
+      "focus": { "selector": "#learn-more [data-slot='accordion-trigger']", "padding": 8 },
+      "interaction": {
+        "type": "click",
+        "selector": "#learn-more [data-slot='accordion-trigger']"
+      },
+      "capture": "video",
+      "text": "Open the first question. Cursor has a free tier, and paid plans add more AI usage. That's the full tour."
+    }
+  ]
+}

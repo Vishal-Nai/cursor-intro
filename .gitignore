@@ -45,3 +45,9 @@ next-env.d.ts
 .vscode/
 Thumbs.db
 push-*.json
+
+# product-demo (managed)
+**/demo/draft/
+public/demo/draft/
+.cursor-plugins/product-demo/
+storageState.json
