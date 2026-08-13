@@ -1,0 +1,109 @@
+{
+  "baseUrl": "http://localhost:3000",
+  "output": {
+    "video": "public/demo/product-demo.mp4",
+    "captions": "public/demo/product-demo.vtt",
+    "chapters": "public/demo/product-demo.chapters.json",
+    "draftDir": "public/demo/draft"
+  },
+  "video": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "fit": "pad",
+    "background": "#0F172A"
+  },
+  "branding": {
+    "title": "Cursor Intro",
+    "subtitle": "Learn Cursor in 5 minutes"
+  },
+  "tts": {
+    "provider": "edge-tts",
+    "voice": "en-US-AvaNeural",
+    "rate": "+0%"
+  },
+  "sections": [
+    {
+      "id": "welcome",
+      "kind": "title",
+      "text": "Welcome to Cursor Intro — a beginner-friendly walkthrough of the AI-powered code editor."
+    },
+    {
+      "id": "hero",
+      "route": "/",
+      "waitForText": ["Learn Cursor in 5 minutes"],
+      "waitForSelector": ["main h1"],
+      "settleMs": 400,
+      "focus": { "selector": "main h1", "padding": 12 },
+      "text": "Cursor Intro is a single-page guide that teaches newcomers what Cursor is and how to start coding with AI in about five minutes."
+    },
+    {
+      "id": "hero-cta",
+      "route": "/",
+      "waitForText": ["Download Cursor"],
+      "waitForSelector": ["main a[href='https://cursor.com/download']"],
+      "settleMs": 300,
+      "focus": { "selector": "main a[href='https://cursor.com/download']", "padding": 10 },
+      "text": "From the hero, visitors can download Cursor or listen to a short voice overview of the page."
+    },
+    {
+      "id": "what-is",
+      "route": "/#what-is",
+      "waitForText": ["What is Cursor?"],
+      "waitForSelector": ["#what-is"],
+      "settleMs": 600,
+      "focus": { "selector": "#what-is h2", "padding": 12 },
+      "text": "What is Cursor explains that it is a VS Code based editor with AI built in, so you stay in the IDE instead of pasting code into a separate chatbot."
+    },
+    {
+      "id": "features",
+      "route": "/#features",
+      "waitForText": ["Key Features"],
+      "waitForSelector": ["#features"],
+      "settleMs": 600,
+      "focus": { "selector": "#features [data-slot='card']", "padding": 8 },
+      "text": "Key Features covers Tab autocomplete, the Agent, Inline Edit, codebase understanding, Rules and Skills, and MCP connections."
+    },
+    {
+      "id": "getting-started",
+      "route": "/#getting-started",
+      "waitForText": ["Up and running in four simple steps."],
+      "waitForSelector": ["#getting-started"],
+      "settleMs": 600,
+      "focus": { "selector": "#getting-started .step-timeline-root", "padding": 12 },
+      "text": "Getting Started walks through four steps: download Cursor, open a project folder, sign in, then try Tab followed by a small Agent task."
+    },
+    {
+      "id": "workflow",
+      "route": "/#workflow",
+      "waitForText": ["How to Use Cursor"],
+      "waitForSelector": ["#workflow"],
+      "settleMs": 600,
+      "focus": { "selector": "#workflow [data-slot='card']", "padding": 8 },
+      "text": "How to Use Cursor shows three autonomy levels: Tab for everyday typing, Inline Edit for focused changes, and the Agent for multi-file work."
+    },
+    {
+      "id": "learn-more",
+      "route": "/#learn-more",
+      "waitForText": ["Learn More"],
+      "waitForSelector": ["#learn-more"],
+      "settleMs": 600,
+      "focus": { "selector": "#learn-more [data-slot='accordion']", "padding": 10 },
+      "text": "Learn More answers common questions and points to official docs and the Cursor 101 tutorial."
+    },
+    {
+      "id": "faq",
+      "route": "/#learn-more",
+      "waitForText": ["Is Cursor free?"],
+      "waitForSelector": ["#learn-more [data-slot='accordion-trigger']"],
+      "settleMs": 400,
+      "focus": { "selector": "#learn-more [data-slot='accordion-trigger']", "padding": 8 },
+      "interaction": {
+        "type": "click",
+        "selector": "#learn-more [data-slot='accordion-trigger']"
+      },
+      "capture": "video",
+      "text": "Open a FAQ item, such as whether Cursor is free, then continue to the docs and YouTube links."
+    }
+  ]
+}
