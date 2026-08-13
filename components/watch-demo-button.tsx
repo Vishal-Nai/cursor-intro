@@ -9,14 +9,14 @@ export type DemoChapter = { id: string; label: string; startSec: number };
 
 export const PRODUCT_DEMO_CHAPTERS: DemoChapter[] = [
   { id: "welcome", label: "Welcome", startSec: 0 },
-  { id: "hero", label: "Hero", startSec: 9.12 },
-  { id: "hero-cta", label: "Hero Cta", startSec: 17.448 },
-  { id: "what-is", label: "What Is", startSec: 24.24 },
-  { id: "features", label: "Features", startSec: 33.264 },
-  { id: "getting-started", label: "Getting Started", startSec: 45.264 },
-  { id: "workflow", label: "Workflow", startSec: 55.344 },
-  { id: "learn-more", label: "Learn More", startSec: 66.072 },
-  { id: "faq", label: "Faq", startSec: 73.896 }
+  { id: "hero", label: "Hero", startSec: 6.216 },
+  { id: "hero-cta", label: "Hero Cta", startSec: 14.544 },
+  { id: "what-is", label: "What Is", startSec: 19.8 },
+  { id: "features", label: "Features", startSec: 27.84 },
+  { id: "getting-started", label: "Getting Started", startSec: 39.816 },
+  { id: "workflow", label: "Workflow", startSec: 48.576 },
+  { id: "learn-more", label: "Learn More", startSec: 58.008 },
+  { id: "faq", label: "Faq", startSec: 64.728 }
 ];
 
 function formatChapterTimestamp(seconds: number): string {
