@@ -1,6 +1,7 @@
 import { ArrowRight } from "lucide-react";
 import { VideoEmbed } from "@/components/video-embed";
 import { VoiceNarrator } from "@/components/voice-narrator";
+import { WatchDemoButton } from "@/components/watch-demo-button";
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
 import { heroContent, siteConfig } from "@/lib/content";
@@ -32,6 +33,7 @@ export function HeroSection() {
                 {heroContent.ctaLabel}
                 <ArrowRight className="size-4" aria-hidden />
               </a>
+              <WatchDemoButton />
               <VoiceNarrator text={heroContent.narration} label="introduction" />
             </div>
           </div>
